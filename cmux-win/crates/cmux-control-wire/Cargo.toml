@@ -1,0 +1,15 @@
+[package]
+name = "cmux-control-wire"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "The cmux v2 control-protocol wire format: request parsing, response encoding, handle refs, and execution-lane classification. Transport-agnostic by design."
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+uuid = { version = "1", features = ["v4"] }
+
+[lints.rust]
+missing_docs = "warn"

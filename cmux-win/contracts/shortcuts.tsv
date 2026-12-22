@@ -1,0 +1,143 @@
+action_id	mac_combo	mac_modifiers	key	naive_windows
+openSettings	⌘,	Cmd	,	Ctrl+,
+openTeamPicker	⌥⇧⌘T	Option+Shift+Cmd	T	Ctrl+Alt+Shift+T
+reloadConfiguration	⌘⇧,	Cmd+Shift	,	Ctrl+Shift+,
+showHideAllWindows	⌃⌥⌘.	Control+Option+Cmd	.	Ctrl+Alt+.
+globalSearch	⌥⌘F	Option+Cmd	F	Ctrl+Alt+F
+commandPalette	⌘⇧P	Cmd+Shift	P	Ctrl+Shift+P
+agentInbox	⌘⇧I	Cmd+Shift	I	Ctrl+Shift+I
+openChief	⌘⇧C	Cmd+Shift	C	Ctrl+Shift+C
+commandPaletteNext	⌃N	Control	N	Ctrl+N
+commandPalettePrevious	⌃P	Control	P	Ctrl+P
+newWindow	⌘⇧N	Cmd+Shift	N	Ctrl+Shift+N
+closeWindow	⌃⌘W	Control+Cmd	W	Ctrl+W
+toggleFullScreen	⌃⌘F	Control+Cmd	F	Ctrl+F
+reopenPreviousSession	⌘⇧O	Cmd+Shift	O	Ctrl+Shift+O
+quit	⌘Q	Cmd	Q	Ctrl+Q
+toggleSidebar	⌘B	Cmd	B	Ctrl+B
+toggleFileExplorer	⌘⌥B	Cmd+Option	B	Ctrl+Alt+B
+newTab	⌘N	Cmd	N	Ctrl+N
+newLocalWorkspace	⌃⌥⌘N	Control+Option+Cmd	N	Ctrl+Alt+N
+newBrowserWorkspace	⌥⌘N	Option+Cmd	N	Ctrl+Alt+N
+newCloudWorkspace	⌘Y	Cmd	Y	Ctrl+Y
+newCloudMachine	⇧⌘Y	Shift+Cmd	Y	Ctrl+Shift+Y
+saveLayoutTemplate	⌃⌘S	Control+Cmd	S	Ctrl+S
+openFolder	⌘O	Cmd	O	Ctrl+O
+goToWorkspace	⌘P	Cmd	P	Ctrl+P
+nextSidebarTab	⌃⌘]	Control+Cmd	]	Ctrl+]
+prevSidebarTab	⌃⌘[	Control+Cmd	[	Ctrl+[
+moveWorkspaceUp	⌃⌥⌘[	Control+Option+Cmd	[	Ctrl+Alt+[
+moveWorkspaceDown	⌃⌥⌘]	Control+Option+Cmd	]	Ctrl+Alt+]
+focusHistoryBack	⌘[	Cmd	[	Ctrl+[
+focusHistoryForward	⌘]	Cmd	]	Ctrl+]
+selectWorkspaceByNumber	⌘1…9	Cmd	1…9	Ctrl+1…9
+renameWorkspace	⌘⇧R	Cmd+Shift	R	Ctrl+Shift+R
+editWorkspaceDescription	⌥⌘E	Option+Cmd	E	Ctrl+Alt+E
+markWorkspaceDone	⌘;	Cmd	;	Ctrl+;
+cycleWorkspaceStatus	⌘⇧;	Cmd+Shift	;	Ctrl+Shift+;
+toggleChecklistItemComplete	⌘↩	Cmd	↩	Ctrl+↩
+newWorkspaceGroup	⌃⌘G	Control+Cmd	G	Ctrl+G
+groupSelectedWorkspaces	⌘⇧G	Cmd+Shift	G	Ctrl+Shift+G
+toggleFocusedWorkspaceGroupCollapsed	⌃⌘.	Control+Cmd	.	Ctrl+.
+showWindowHints	⌘J	Cmd	J	Ctrl+J
+focusRightSidebar	⌘⇧E	Cmd+Shift	E	Ctrl+Shift+E
+navigateRightSidebarRows	J / K		J / K	J / K
+navigateRightSidebarRows	⌃N / P	Control	N / P	Ctrl+N / P
+navigateRightSidebarRows	H / L		H / L	H / L
+fileExplorerOpenSelection	↩		↩	↩
+fileExplorerOpenSelectionFinderAlias	⌘↓	Cmd	↓	Ctrl+↓
+closeWorkspace	⌘⇧W	Cmd+Shift	W	Ctrl+Shift+W
+newSurface	⌘T	Cmd	T	Ctrl+T
+nextSurface	⌘⇧]	Cmd+Shift	]	Ctrl+Shift+]
+prevSurface	⌘⇧[	Cmd+Shift	[	Ctrl+Shift+[
+moveSurfaceLeft	⌥⌘⇧[	Option+Cmd+Shift	[	Ctrl+Alt+Shift+[
+moveSurfaceRight	⌥⌘⇧]	Option+Cmd+Shift	]	Ctrl+Alt+Shift+]
+moveSurfaceToPreviousPane	⌃⌘⇧[	Control+Cmd+Shift	[	Ctrl+Shift+[
+moveSurfaceToNextPane	⌃⌘⇧]	Control+Cmd+Shift	]	Ctrl+Shift+]
+moveSurfaceToPaneLeft	⌥⌘⇧←	Option+Cmd+Shift	←	Ctrl+Alt+Shift+←
+moveSurfaceToPaneRight	⌥⌘⇧→	Option+Cmd+Shift	→	Ctrl+Alt+Shift+→
+moveSurfaceToPaneUp	⌥⌘⇧↑	Option+Cmd+Shift	↑	Ctrl+Alt+Shift+↑
+moveSurfaceToPaneDown	⌥⌘⇧↓	Option+Cmd+Shift	↓	Ctrl+Alt+Shift+↓
+selectSurfaceByNumber	⌃1…9	Control	1…9	Ctrl+1…9
+renameTab	⌘R	Cmd	R	Ctrl+R
+closeTab	⌘W	Cmd	W	Ctrl+W
+closeOtherTabsInPane	⌥⌘T	Option+Cmd	T	Ctrl+Alt+T
+reopenClosedBrowserPanel	⌘⇧T	Cmd+Shift	T	Ctrl+Shift+T
+toggleTerminalCopyMode	⌘⇧M	Cmd+Shift	M	Ctrl+Shift+M
+clearScreenKeepScrollback	⌘⇧K	Cmd+Shift	K	Ctrl+Shift+K
+simulatorHome	⌘⇧H	Cmd+Shift	H	Ctrl+Shift+H
+simulatorRotateLeft	⌘←	Cmd	←	Ctrl+←
+simulatorRotateRight	⌘→	Cmd	→	Ctrl+→
+simulatorToggleAppearance	⌘⇧A	Cmd+Shift	A	Ctrl+Shift+A
+simulatorToggleSoftwareKeyboard	⌘K	Cmd	K	Ctrl+K
+focusTextBoxInput	⌘⇧A	Cmd+Shift	A	Ctrl+Shift+A
+cycleTextBoxSubmitAction	⇧Tab	Shift	Tab	Shift+Tab
+attachTextBoxFile	⌥⌘⇧A	Option+Cmd+Shift	A	Ctrl+Alt+Shift+A
+sizeTerminalToMyWindow	⌃⌥⌘=	Control+Option+Cmd	=	Ctrl+Alt+=
+saveFilePreview	⌘S	Cmd	S	Ctrl+S
+toggleFileEditorWordWrap	⌥Z	Option	Z	Alt+Z
+focusLeft	⌥⌘←	Option+Cmd	←	Ctrl+Alt+←
+focusRight	⌥⌘→	Option+Cmd	→	Ctrl+Alt+→
+focusUp	⌥⌘↑	Option+Cmd	↑	Ctrl+Alt+↑
+focusDown	⌥⌘↓	Option+Cmd	↓	Ctrl+Alt+↓
+splitRight	⌘D	Cmd	D	Ctrl+D
+splitDown	⌘⇧D	Cmd+Shift	D	Ctrl+Shift+D
+newPaneAutoLayout	⌃⌘N	Control+Cmd	N	Ctrl+N
+splitBrowserRight	⌥⌘D	Option+Cmd	D	Ctrl+Alt+D
+splitBrowserDown	⌥⌘⇧D	Option+Cmd+Shift	D	Ctrl+Alt+Shift+D
+toggleSplitZoom	⌘⇧↩	Cmd+Shift	↩	Ctrl+Shift+↩
+increaseWorkspaceTerminalFontSize	⌃⌘=	Control+Cmd	=	Ctrl+=
+decreaseWorkspaceTerminalFontSize	⌃⌘-	Control+Cmd	-	Ctrl+-
+resetWorkspaceTerminalFontSize	⌃⌘0	Control+Cmd	0	Ctrl+0
+equalizeSplits	⌃⌘⇧=	Control+Cmd+Shift	=	Ctrl+Shift+=
+toggleCanvasLayout	⌃⌘C	Control+Cmd	C	Ctrl+C
+canvasRevealFocusedPane	⌃⌘R	Control+Cmd	R	Ctrl+R
+canvasOverview	⌃⌘O	Control+Cmd	O	Ctrl+O
+canvasZoomIn	⌥⌘=	Option+Cmd	=	Ctrl+Alt+=
+canvasZoomOut	⌥⌘-	Option+Cmd	-	Ctrl+Alt+-
+canvasZoomReset	⌘0	Cmd	0	Ctrl+0
+canvasTidy	⌃⌘T	Control+Cmd	T	Ctrl+T
+openBrowser	⌘⇧L	Cmd+Shift	L	Ctrl+Shift+L
+focusBrowserAddressBar	⌘L	Cmd	L	Ctrl+L
+browserBack	⌘[	Cmd	[	Ctrl+[
+browserForward	⌘]	Cmd	]	Ctrl+]
+browserReload	⌘R	Cmd	R	Ctrl+R
+browserHardReload	⌘⇧R	Cmd+Shift	R	Ctrl+Shift+R
+browserZoomIn	⌘=	Cmd	=	Ctrl+=
+browserZoomOut	⌘-	Cmd	-	Ctrl+-
+browserZoomReset	⌘0	Cmd	0	Ctrl+0
+markdownZoomIn	⌘=	Cmd	=	Ctrl+=
+markdownZoomOut	⌘-	Cmd	-	Ctrl+-
+markdownZoomReset	⌘0	Cmd	0	Ctrl+0
+toggleBrowserDeveloperTools	⌥⌘I	Option+Cmd	I	Ctrl+Alt+I
+showBrowserJavaScriptConsole	⌥⌘C	Option+Cmd	C	Ctrl+Alt+C
+toggleBrowserFocusMode	⌥⌘↩	Option+Cmd	↩	Ctrl+Alt+↩
+toggleBrowserDesignMode	⌃⌥⌘D	Control+Option+Cmd	D	Ctrl+Alt+D
+toggleReactGrab	⌘⇧G	Cmd+Shift	G	Ctrl+Shift+G
+openDiffViewer	⌃⌘⇧D	Control+Cmd+Shift	D	Ctrl+Shift+D
+diffViewerScrollDown	J		J	J
+diffViewerScrollUp	K		K	K
+diffViewerScrollHalfPageDown	⌃D	Control	D	Ctrl+D
+diffViewerScrollHalfPageUp	⌃U	Control	U	Ctrl+U
+diffViewerScrollDownEmacs	⌃N	Control	N	Ctrl+N
+diffViewerScrollUpEmacs	⌃P	Control	P	Ctrl+P
+diffViewerScrollToBottom	⇧G	Shift	G	Shift+G
+diffViewerScrollToTop	GG		GG	G+G
+diffViewerOpenFileSearch	/		/	/
+diffViewerNextFile	]F		]F	]+F
+diffViewerPreviousFile	[F		[F	[+F
+diffViewerNextHunk	N		N	N
+diffViewerPreviousHunk	P		P	P
+diffViewerToggleViewed	V		V	V
+find	⌘F	Cmd	F	Ctrl+F
+findInDirectory	⌘⇧F	Cmd+Shift	F	Ctrl+Shift+F
+findNext	⌘G	Cmd	G	Ctrl+G
+findPrevious	⌥⌘G	Option+Cmd	G	Ctrl+Alt+G
+hideFind	⌥⌘⇧F	Option+Cmd+Shift	F	Ctrl+Alt+Shift+F
+useSelectionForFind	⌘E	Cmd	E	Ctrl+E
+showNotifications	⌘I	Cmd	I	Ctrl+I
+jumpToUnread	⌘⇧U	Cmd+Shift	U	Ctrl+Shift+U
+jumpToLastPrompt	⌘⇧B	Cmd+Shift	B	Ctrl+Shift+B
+toggleUnread	⌥⌘U	Option+Cmd	U	Ctrl+Alt+U
+markOldestUnreadAndJumpNext	⌃⌘U	Control+Cmd	U	Ctrl+U
+triggerFlash	⌘⇧H	Cmd+Shift	H	Ctrl+Shift+H

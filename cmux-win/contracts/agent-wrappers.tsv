@@ -1,0 +1,10 @@
+wrapper	interpreter
+agy	/usr/bin/env bash
+cmux-amp-wrapper	/usr/bin/env bash
+cmux-claude-wrapper	/usr/bin/env bash
+cmux-codex-wrapper	/usr/bin/env bash
+cmux-hermes-agent-wrapper	/bin/bash
+cmux-hermes-python-wrapper	/bin/bash
+cmux-pi-wrapper	/bin/bash
+grok	/usr/bin/env bash
+muse	/usr/bin/env bash

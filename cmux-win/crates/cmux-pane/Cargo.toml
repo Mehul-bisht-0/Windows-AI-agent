@@ -1,0 +1,14 @@
+[package]
+name = "cmux-pane"
+description = "A terminal pane: ConPTY + VT engine + OSC tee, wired together"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = "1"
+cmux-pty = { path = "../cmux-pty" }
+cmux-vt = { path = "../cmux-vt" }
+cmux-vt-ghostty = { path = "../cmux-vt-ghostty" }

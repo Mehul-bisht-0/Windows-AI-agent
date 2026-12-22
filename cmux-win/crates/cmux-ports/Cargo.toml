@@ -1,0 +1,20 @@
+[package]
+name = "cmux-ports"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Listening-port discovery and per-pane attribution for the sidebar, with no subprocess."
+
+[target.'cfg(windows)'.dependencies.windows]
+workspace = true
+features = [
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_Networking_WinSock",
+    "Win32_System_Diagnostics_ToolHelp",
+]
+
+[lints.rust]
+missing_docs = "warn"

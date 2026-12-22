@@ -1,0 +1,13 @@
+[package]
+name = "cmux-control-auth"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Control-socket access modes and the cmuxOnly admission decision. Pure policy: the OS-specific peer-identity probes are injected."
+
+[dependencies]
+
+[lints.rust]
+missing_docs = "warn"

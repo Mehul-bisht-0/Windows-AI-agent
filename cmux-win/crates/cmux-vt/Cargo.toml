@@ -1,0 +1,11 @@
+[package]
+name = "cmux-vt"
+description = "VT engine seam and OSC notification tee for cmux-win"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64 = "0.22"

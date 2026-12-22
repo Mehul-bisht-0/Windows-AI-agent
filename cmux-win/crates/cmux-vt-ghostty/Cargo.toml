@@ -1,0 +1,13 @@
+[package]
+name = "cmux-vt-ghostty"
+description = "libghostty-vt backend for the cmux-win VT engine seam"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+links = "ghostty-vt"
+build = "build.rs"
+
+[dependencies]
+cmux-vt = { path = "../cmux-vt" }

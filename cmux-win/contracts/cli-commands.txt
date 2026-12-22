@@ -1,0 +1,469 @@
+agent
+agent-hibernation
+ai-accounts
+ai-accounts list
+ai-accounts remove
+ai-accounts upload
+auth
+auth login
+auth logout
+auth status
+auth team
+auth team accept
+auth team create
+auth team decline
+auth team invitations
+auth team invite
+auth team link
+auth team list
+auth team members
+auth team remove
+auth team revoke-invite
+auth team use
+automation
+automation disable
+automation enable
+automation list
+automation logs
+automation reload
+automation show
+automation test
+billing
+billing checkout
+bind-key
+break-pane
+browser
+browser __browser-fallback
+browser addinitscript
+browser addscript
+browser addstyle
+browser back
+browser click
+browser console
+browser cookies
+browser design-mode
+browser devtools
+browser dialog
+browser disable
+browser download
+browser enable
+browser errors
+browser eval
+browser fill
+browser find
+browser focus-mode
+browser focus-webview
+browser forward
+browser frame
+browser geolocation
+browser get
+browser goto
+browser highlight
+browser history
+browser identify
+browser import
+browser input
+browser input_keyboard
+browser input_mouse
+browser input_touch
+browser is
+browser is-webview-focused
+browser network
+browser new
+browser offline
+browser open
+browser open-split
+browser press
+browser profiles
+browser react-grab
+browser reload
+browser repl
+browser screencast
+browser screenshot
+browser scroll
+browser select
+browser snapshot
+browser state
+browser status
+browser storage
+browser tab
+browser trace
+browser type
+browser url
+browser viewport
+browser wait
+browser zoom
+browser-back
+browser-forward
+browser-reload
+browser-status
+canvas
+capabilities
+capture-pane
+chief
+claude-hook
+claude-teams
+clear-history
+clear-log
+clear-notifications
+clear-progress
+clear-status
+close-surface
+close-window
+close-workspace
+coderouter
+codex
+codex-hook
+codex-teams
+comments
+completion
+config
+copy-mode
+current
+current-window
+current-workspace
+debug-terminals
+detach-tab
+diff
+disable-browser
+dismiss-notification
+display-message
+docs
+drag-surface-to-split
+enable-browser
+events
+feed
+feed clear
+feed tui
+feed-hook
+feedback
+find-window
+focus-pane
+focus-panel
+focus-webview
+focus-window
+fork
+get-url
+glaeda
+glaeda observe
+glaeda request
+guide
+help
+hooks
+identify
+import
+ios
+iroh-diag
+is-webview-focused
+join-pane
+jump-to-last-prompt
+jump-to-unread
+last-pane
+last-window
+layout
+left-sidebar
+list-buffers
+list-log
+list-notifications
+list-pane-surfaces
+list-panels
+list-panes
+list-status
+list-windows
+list-workspaces
+local-tmux
+local-tmux attach
+local-tmux cleanup
+local-tmux close
+local-tmux detach
+local-tmux list
+local-tmux start
+local-tmux status
+local-zellij
+local-zellij attach
+local-zellij close
+local-zellij list
+local-zellij start
+local-zellij status
+log
+login
+logout
+mark-notification-read
+markdown
+memory
+mobile
+mosh
+mosh-tmux
+move-surface
+move-tab-to-new-workspace
+move-workspace-to-window
+navigate
+new-pane
+new-split
+new-surface
+new-window
+new-workspace
+next-window
+notify
+omc
+omo
+omx
+open
+open-browser
+open-notification
+paste
+paste-buffer
+ping
+pipe-pane
+popup
+pr
+previous-window
+project
+read-screen
+read-selection
+record
+record list
+record note
+record start
+record status
+record stop
+recover
+refresh-surfaces
+reload-config
+remote-daemon-status
+remotes
+remotes add
+remotes list
+remotes remove
+rename-tab
+rename-window
+rename-workspace
+reorder-surface
+reorder-workspace
+reorder-workspaces
+report_git_branch
+report_pr_action
+report_pwd
+resize-pane
+resize-window
+respawn-pane
+restore
+restore-session
+review
+review findings
+review list
+review show
+right-sidebar
+rpc
+select-workspace
+send
+send-key
+send-key-panel
+send-panel
+session
+session move
+session restore
+sessions
+set-app-focus
+set-buffer
+set-hook
+set-progress
+set-status
+settings
+setup-hooks
+shortcuts
+shot
+sidebar
+sidebar-state
+simulate-app-active
+simulate-sidebar-drag
+simulator
+socket-status
+split-off
+ssh
+ssh-pty-attach
+ssh-session-attach
+ssh-session-cleanup
+ssh-session-end
+ssh-session-list
+ssh-tmux
+sudo
+surface
+surface disconnect-others
+surface disconnect-participant
+surface ls
+surface new-display
+surface new-terminal
+surface open
+surface participants
+surface resume
+surface resume clear
+surface resume set
+surface resume show
+surface size
+surface size-counts
+surface size-policy
+surface size-to-me
+surface-health
+surface-resume
+surface-resume clear
+surface-resume set
+surface-resume show
+swap-pane
+tab-action
+themes
+themes clear
+themes list
+themes set
+tmux
+tmux attach
+todo
+top
+tree
+trigger-flash
+unbind-key
+uninstall-hooks
+vault
+vault checkpoint
+vault checkpoints
+vault fork
+vault search
+vault sessions
+version
+vm
+vm agent
+vm agent-updates
+vm base
+vm base open
+vm base reset
+vm clean
+vm desktop
+vm dev
+vm domains
+vm domains access
+vm domains grant
+vm domains grants
+vm domains list
+vm domains publish
+vm domains rm
+vm domains ungrant
+vm domains verify
+vm domains zones
+vm env
+vm env ls
+vm env rm
+vm env set
+vm exec
+vm fork
+vm guide
+vm handoff
+vm layout
+vm layout apply
+vm layout export
+vm ls
+vm network
+vm new
+vm open
+vm pause
+vm ports
+vm promote-template
+vm prompt
+vm pull
+vm push
+vm rename
+vm resize
+vm restart
+vm restore
+vm resume
+vm rm
+vm route
+vm run
+vm self
+vm shell
+vm snapshot
+vm ssh
+vm ssh-attach
+vm ssh-info
+vm stats
+vm status
+vm tab
+vm tab rename
+vm terminal
+vm terminal close
+vm terminal output
+vm terminal read
+vm terminal rename
+vm terminal send
+vm terminal wait
+vm terminal wait-exit
+vm tools
+vm tree
+vm tui
+vm wait
+vm workspace
+vm workspace close
+vm workspace new
+vm workspace open
+vm workspace rename
+vm workspace rm
+vm-pty-attach
+vm-pty-connect
+vm-ssh-attach
+vm-tui-approve
+vm-tui-connect
+vpn
+vpn down
+vpn revoke
+vpn status
+vpn up
+wait-for
+welcome
+window
+workspace
+workspace close
+workspace create
+workspace disconnect
+workspace env
+workspace group
+workspace group add
+workspace group collapse
+workspace group create
+workspace group delete
+workspace group expand
+workspace group focus
+workspace group list
+workspace group move
+workspace group new-workspace
+workspace group pin
+workspace group remove
+workspace group rename
+workspace group set-anchor
+workspace group set-color
+workspace group set-icon
+workspace group ungroup
+workspace group unpin
+workspace list
+workspace loading
+workspace reconnect
+workspace rename
+workspace select
+workspace status
+workspace-action
+workspace-group
+workspace-group add
+workspace-group collapse
+workspace-group create
+workspace-group delete
+workspace-group expand
+workspace-group focus
+workspace-group list
+workspace-group move
+workspace-group new-workspace
+workspace-group pin
+workspace-group remove
+workspace-group rename
+workspace-group set-anchor
+workspace-group set-color
+workspace-group set-icon
+workspace-group ungroup
+workspace-group unpin

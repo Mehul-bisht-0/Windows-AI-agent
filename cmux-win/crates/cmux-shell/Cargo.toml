@@ -1,0 +1,17 @@
+[package]
+name = "cmux-shell"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Shell-integration injection: the bootstrap cmux hands a child shell, and the environment that carries it."
+
+[dependencies]
+
+[lints.rust]
+missing_docs = "warn"
+
+[[bin]]
+name = "cmux-bootstrap"
+path = "src/bin/cmux-bootstrap.rs"

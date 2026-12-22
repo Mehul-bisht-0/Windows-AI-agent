@@ -1,0 +1,16 @@
+[package]
+name = "cmux-control-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Control-socket admission control: per-connection rate limiting, overload replies, and the main-actor deadline."
+
+[dependencies]
+cmux-control-wire = { path = "../cmux-control-wire" }
+cmux-control-auth = { path = "../cmux-control-auth" }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[lints.rust]
+missing_docs = "warn"

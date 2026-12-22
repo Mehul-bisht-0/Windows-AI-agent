@@ -1,0 +1,13 @@
+[package]
+name = "cmux-control-v1"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "The v1 text protocol: the tokenizer, option parser, and framing rules shell integration speaks."
+
+[dependencies]
+
+[lints.rust]
+missing_docs = "warn"

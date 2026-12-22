@@ -1,0 +1,27 @@
+[package]
+name = "cmux-control-pipe"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "The Windows named-pipe transport for the cmux control socket: name resolution, per-user ACL, peer identity, and Job Object descent proof."
+
+[dependencies]
+cmux-control-auth = { path = "../cmux-control-auth" }
+
+[target.'cfg(windows)'.dependencies.windows]
+workspace = true
+features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Pipes",
+    "Win32_System_IO",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+]
+
+[lints.rust]
+missing_docs = "warn"

@@ -1,0 +1,6 @@
+/target
+**/*.rs.bk
+*.pdb
+
+# Pinned prebuilt, fetched by hand or CI (see README). ~7 MB zip + 13 MB static archive.
+/vendor/libghostty-vt/

@@ -1,0 +1,57 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/cmux-win-shell",
+    "crates/cmux-vt",
+    "crates/cmux-vt-ghostty",
+    "crates/cmux-pty",
+    "crates/cmux-pane",
+    "crates/cmux-render",
+    "crates/cmux-keymap",
+    "crates/cmux-layout",
+    "crates/cmux-deeplink",
+    "crates/cmux-control-wire",
+    "crates/cmux-control-auth",
+    "crates/cmux-control-pipe",
+    "crates/cmux-control-server",
+    "crates/cmux-control-app",
+    "crates/cmux-cli",
+    "crates/cmux-control-v1",
+    "crates/cmux-ports",
+    "crates/cmux-git",
+    "crates/cmux-shell",
+    "crates/cmux-sidebar",
+    "crates/cmux-agent",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+# 1.91 = cmux-tui's documented MSRV (cmux-src/cmux-tui/rust-toolchain.toml), whose crates sprint 1
+# takes as path dependencies. Also clears accesskit's 1.87 floor, which 1.85 was holding below its
+# current release.
+rust-version = "1.91"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/manaflow-ai/cmux"
+
+# Version-line pin — see ADR 0001 §"Binding conditions" (../cmux-port/DECISIONS/0001-...).
+#
+# `accesskit_windows` 0.35.3 requires `windows ^0.62` AND `windows-core ^0.62`, which does not
+# semver-match `windows` 0.101. Two copies of `windows-core` in one binary means two incompatible
+# definitions of the COM `Interface`/`IUnknown` traits, so AccessKit's UIA providers could not
+# exchange COM pointers with our own types without transmutes.
+#
+# Therefore: hold the whole graph on the 0.62 line. Migrate everything together once
+# `accesskit_windows` publishes against 0.101.
+[workspace.dependencies]
+windows = "0.62.2"
+windows-core = "0.62"
+accesskit = "0.25"
+accesskit_windows = "0.35.3"
+# webview2-com 0.39.1 — added in sprint 7 (browser panes). Left out until then rather than declared
+# unused: it is of the same `windows` 0.62 era, verified compatible with the pin in ADR 0002.
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"

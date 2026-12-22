@@ -1,0 +1,394 @@
+{
+  "socket_methods": 647,
+  "socket_namespaces": 40,
+  "socket_worker_lane": 309,
+  "socket_main_actor_lane": 338,
+  "main_thread_callable": 27,
+  "v1_commands": 52,
+  "v1_main_thread_callable": 47,
+  "cli_public_commands": 469,
+  "cli_internal_commands": 7,
+  "agent_integrations": 18,
+  "agent_wrappers": 9,
+  "shortcut_bindings": 142,
+  "shortcut_collisions": 27,
+  "shortcut_collisions_port_induced": 23,
+  "windows_reserved_hits": [
+    "Ctrl+Shift+N"
+  ],
+  "namespace_counts": {
+    "browser": 104,
+    "mobile": 85,
+    "vm": 73,
+    "workspace": 66,
+    "debug": 53,
+    "surface": 38,
+    "simulator": 29,
+    "auth": 17,
+    "agent": 15,
+    "notification": 15,
+    "remote": 14,
+    "terminal": 14,
+    "window": 13,
+    "canvas": 12,
+    "coderouter": 11,
+    "chief": 10,
+    "pane": 9,
+    "project": 8,
+    "automation": 7,
+    "feed": 7,
+    "system": 6,
+    "layout": 5,
+    "session": 5,
+    "vault": 5,
+    "sidebar": 4,
+    "aiAccounts": 3,
+    "remotes": 3,
+    "app": 2,
+    "caffeine": 2,
+    "feedback": 2,
+    "chat": 1,
+    "comments": 1,
+    "current": 1,
+    "dogfood": 1,
+    "events": 1,
+    "extension": 1,
+    "file": 1,
+    "markdown": 1,
+    "settings": 1,
+    "tab": 1
+  },
+  "collisions": [
+    {
+      "windows": "Ctrl+-",
+      "kind": "port-induced",
+      "actions": [
+        "browserZoomOut",
+        "decreaseWorkspaceTerminalFontSize",
+        "markdownZoomOut"
+      ],
+      "mac": [
+        "\u2303\u2318-",
+        "\u2318-"
+      ]
+    },
+    {
+      "windows": "Ctrl+0",
+      "kind": "port-induced",
+      "actions": [
+        "browserZoomReset",
+        "canvasZoomReset",
+        "markdownZoomReset",
+        "resetWorkspaceTerminalFontSize"
+      ],
+      "mac": [
+        "\u2303\u23180",
+        "\u23180"
+      ]
+    },
+    {
+      "windows": "Ctrl+1\u20269",
+      "kind": "port-induced",
+      "actions": [
+        "selectSurfaceByNumber",
+        "selectWorkspaceByNumber"
+      ],
+      "mac": [
+        "\u23031\u20269",
+        "\u23181\u20269"
+      ]
+    },
+    {
+      "windows": "Ctrl+=",
+      "kind": "port-induced",
+      "actions": [
+        "browserZoomIn",
+        "increaseWorkspaceTerminalFontSize",
+        "markdownZoomIn"
+      ],
+      "mac": [
+        "\u2303\u2318=",
+        "\u2318="
+      ]
+    },
+    {
+      "windows": "Ctrl+Alt+=",
+      "kind": "port-induced",
+      "actions": [
+        "canvasZoomIn",
+        "sizeTerminalToMyWindow"
+      ],
+      "mac": [
+        "\u2303\u2325\u2318=",
+        "\u2325\u2318="
+      ]
+    },
+    {
+      "windows": "Ctrl+Alt+D",
+      "kind": "port-induced",
+      "actions": [
+        "splitBrowserRight",
+        "toggleBrowserDesignMode"
+      ],
+      "mac": [
+        "\u2303\u2325\u2318D",
+        "\u2325\u2318D"
+      ]
+    },
+    {
+      "windows": "Ctrl+Alt+N",
+      "kind": "port-induced",
+      "actions": [
+        "newBrowserWorkspace",
+        "newLocalWorkspace"
+      ],
+      "mac": [
+        "\u2303\u2325\u2318N",
+        "\u2325\u2318N"
+      ]
+    },
+    {
+      "windows": "Ctrl+D",
+      "kind": "port-induced",
+      "actions": [
+        "diffViewerScrollHalfPageDown",
+        "splitRight"
+      ],
+      "mac": [
+        "\u2303D",
+        "\u2318D"
+      ]
+    },
+    {
+      "windows": "Ctrl+F",
+      "kind": "port-induced",
+      "actions": [
+        "find",
+        "toggleFullScreen"
+      ],
+      "mac": [
+        "\u2303\u2318F",
+        "\u2318F"
+      ]
+    },
+    {
+      "windows": "Ctrl+G",
+      "kind": "port-induced",
+      "actions": [
+        "findNext",
+        "newWorkspaceGroup"
+      ],
+      "mac": [
+        "\u2303\u2318G",
+        "\u2318G"
+      ]
+    },
+    {
+      "windows": "Ctrl+N",
+      "kind": "port-induced",
+      "actions": [
+        "commandPaletteNext",
+        "diffViewerScrollDownEmacs",
+        "newPaneAutoLayout",
+        "newTab"
+      ],
+      "mac": [
+        "\u2303N",
+        "\u2303\u2318N",
+        "\u2318N"
+      ]
+    },
+    {
+      "windows": "Ctrl+O",
+      "kind": "port-induced",
+      "actions": [
+        "canvasOverview",
+        "openFolder"
+      ],
+      "mac": [
+        "\u2303\u2318O",
+        "\u2318O"
+      ]
+    },
+    {
+      "windows": "Ctrl+P",
+      "kind": "port-induced",
+      "actions": [
+        "commandPalettePrevious",
+        "diffViewerScrollUpEmacs",
+        "goToWorkspace"
+      ],
+      "mac": [
+        "\u2303P",
+        "\u2318P"
+      ]
+    },
+    {
+      "windows": "Ctrl+R",
+      "kind": "port-induced",
+      "actions": [
+        "browserReload",
+        "canvasRevealFocusedPane",
+        "renameTab"
+      ],
+      "mac": [
+        "\u2303\u2318R",
+        "\u2318R"
+      ]
+    },
+    {
+      "windows": "Ctrl+S",
+      "kind": "port-induced",
+      "actions": [
+        "saveFilePreview",
+        "saveLayoutTemplate"
+      ],
+      "mac": [
+        "\u2303\u2318S",
+        "\u2318S"
+      ]
+    },
+    {
+      "windows": "Ctrl+Shift+A",
+      "kind": "pre-existing-context-scoped",
+      "actions": [
+        "focusTextBoxInput",
+        "simulatorToggleAppearance"
+      ],
+      "mac": [
+        "\u2318\u21e7A"
+      ]
+    },
+    {
+      "windows": "Ctrl+Shift+D",
+      "kind": "port-induced",
+      "actions": [
+        "openDiffViewer",
+        "splitDown"
+      ],
+      "mac": [
+        "\u2303\u2318\u21e7D",
+        "\u2318\u21e7D"
+      ]
+    },
+    {
+      "windows": "Ctrl+Shift+G",
+      "kind": "pre-existing-context-scoped",
+      "actions": [
+        "groupSelectedWorkspaces",
+        "toggleReactGrab"
+      ],
+      "mac": [
+        "\u2318\u21e7G"
+      ]
+    },
+    {
+      "windows": "Ctrl+Shift+H",
+      "kind": "pre-existing-context-scoped",
+      "actions": [
+        "simulatorHome",
+        "triggerFlash"
+      ],
+      "mac": [
+        "\u2318\u21e7H"
+      ]
+    },
+    {
+      "windows": "Ctrl+Shift+R",
+      "kind": "pre-existing-context-scoped",
+      "actions": [
+        "browserHardReload",
+        "renameWorkspace"
+      ],
+      "mac": [
+        "\u2318\u21e7R"
+      ]
+    },
+    {
+      "windows": "Ctrl+Shift+[",
+      "kind": "port-induced",
+      "actions": [
+        "moveSurfaceToPreviousPane",
+        "prevSurface"
+      ],
+      "mac": [
+        "\u2303\u2318\u21e7[",
+        "\u2318\u21e7["
+      ]
+    },
+    {
+      "windows": "Ctrl+Shift+]",
+      "kind": "port-induced",
+      "actions": [
+        "moveSurfaceToNextPane",
+        "nextSurface"
+      ],
+      "mac": [
+        "\u2303\u2318\u21e7]",
+        "\u2318\u21e7]"
+      ]
+    },
+    {
+      "windows": "Ctrl+T",
+      "kind": "port-induced",
+      "actions": [
+        "canvasTidy",
+        "newSurface"
+      ],
+      "mac": [
+        "\u2303\u2318T",
+        "\u2318T"
+      ]
+    },
+    {
+      "windows": "Ctrl+U",
+      "kind": "port-induced",
+      "actions": [
+        "diffViewerScrollHalfPageUp",
+        "markOldestUnreadAndJumpNext"
+      ],
+      "mac": [
+        "\u2303U",
+        "\u2303\u2318U"
+      ]
+    },
+    {
+      "windows": "Ctrl+W",
+      "kind": "port-induced",
+      "actions": [
+        "closeTab",
+        "closeWindow"
+      ],
+      "mac": [
+        "\u2303\u2318W",
+        "\u2318W"
+      ]
+    },
+    {
+      "windows": "Ctrl+[",
+      "kind": "port-induced",
+      "actions": [
+        "browserBack",
+        "focusHistoryBack",
+        "prevSidebarTab"
+      ],
+      "mac": [
+        "\u2303\u2318[",
+        "\u2318["
+      ]
+    },
+    {
+      "windows": "Ctrl+]",
+      "kind": "port-induced",
+      "actions": [
+        "browserForward",
+        "focusHistoryForward",
+        "nextSidebarTab"
+      ],
+      "mac": [
+        "\u2303\u2318]",
+        "\u2318]"
+      ]
+    }
+  ]
+}

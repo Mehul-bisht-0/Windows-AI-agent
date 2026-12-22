@@ -1,0 +1,21 @@
+[package]
+name = "cmux-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "The cmux CLI: resolves a socket, sends one v2 request, prints text or JSON."
+
+[[bin]]
+name = "cmux"
+path = "src/main.rs"
+
+[dependencies]
+cmux-control-wire = { path = "../cmux-control-wire" }
+cmux-control-pipe = { path = "../cmux-control-pipe" }
+cmux-control-v1 = { path = "../cmux-control-v1" }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[lints.rust]
+missing_docs = "warn"

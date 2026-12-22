@@ -261,9 +261,9 @@ The ring itself is just rendering — it ports with the shell. The *OS banner* i
 
 | Candidate | For | Against |
 |---|---|---|
-| **Windows App SDK `AppNotificationManager`** | Current supported API; XML payloads; activation callbacks route clicks back to the right surface | ⚠️ Needs **package identity** — MSIX, or a sparse package, or a registered COM activator for unpackaged apps. Couples this decision to §12 packaging |
-| **WinRT `ToastNotification`** (`Windows.UI.Notifications`) | Long-standing, well documented, usable unpackaged with a registered AUMID | Older surface; activation plumbing is manual |
-| **`winrt-notification` / `tauri-winrt-notification` crate** | Pure Rust, quick | Thin wrapper — verify it exposes activation payloads, which cmux needs for click-to-focus |
+| **Windows App SDK `AppNotificationManager`** | Current supported API; XML payloads; activation callbacks route clicks back to the right surface | ~~Needs **package identity**~~ — **struck, ADR 0008**: `Register()` auto-registers an unpackaged process as its own COM server; identity is not required for showing. The real blocker is that `windows` has **no binding** for this namespace ([windows-rs#5550](https://github.com/microsoft/windows-rs/issues/5550)), and the only Rust path pins `windows` 0.101 against cmux-win's 0.62 |
+| **WinRT `ToastNotification`** (`Windows.UI.Notifications`) — **chosen, ADR 0008** | Long-standing, well documented, usable unpackaged with a registered AUMID; in-box OS component, nothing redistributed; present in `windows` 0.62 as `UI_Notifications` + `Win32_UI_Notifications` | Older surface, maintenance-only for new non-UWP work; activation plumbing is manual |
+| **`winrt-notification` / `tauri-winrt-notification` crate** | Pure Rust, quick. **Verified (ADR 0008)**: 0.8.1 resolves on the existing `windows v0.62.2` — one `windows-core` workspace-wide | Thin wrapper — ~~verify it exposes activation payloads~~ **it does not**: its own docs admit no `launch`, `activationType`, `Tag` or `Group`, and `on_activated` only covers an on-screen toast while the process lives. Cold-start clicks need a hand-written `INotificationActivationCallback` |
 | Custom in-app toast only | No identity requirements at all | Loses Action Center integration and notifications while unfocused — a parity regression on the headline feature |
 
 ## 9. Sidebar telemetry sources

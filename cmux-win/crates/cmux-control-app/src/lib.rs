@@ -11,8 +11,10 @@
 
 #![forbid(unsafe_code)]
 
+pub mod feed;
 pub mod handlers;
 pub mod model;
+pub mod notifications;
 #[cfg(windows)]
 pub mod serve;
 

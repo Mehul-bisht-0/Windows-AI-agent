@@ -1,0 +1,15 @@
+[package]
+name = "cmux-notify"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "The notification store: four ingress sources, the machine-payload filter, unread indexes and mute policy."
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+uuid = { version = "1", features = ["v4"] }
+
+[lints.rust]
+missing_docs = "warn"

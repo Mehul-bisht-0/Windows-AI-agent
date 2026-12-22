@@ -31,7 +31,7 @@ reason is treated as `unknown`.
 | Vertical workspace tabs (sidebar) | `Sources/Sidebar/`, `ContentView.swift` | — | 4 | `todo` | Deferred to S4, whose subject is sidebar telemetry — building the chrome before its content would duplicate work |
 | Horizontal surface tabs | `Sources/Surfaces/` | `cmux-layout::Pane` | 2,8 | `wip` | Model carries `panelIds` + selection and round-trips them; `moveTab` works. Chrome deferred to S8 — nothing creates a second surface per pane yet |
 | Split panes (h/v), zoom, focus nav | `vendor/bonsplit`, `CmuxPanes` | `cmux-layout` ([ADR 0003](DECISIONS/0003-split-tree.md)) | 2 | `done` | Binary tree in the persisted shape; focus by edge-overlap and by click; zoom; divider drag with resize cursor |
-| Notification rings | `GhosttySurfaceScrollView` ring layer | Own renderer overlay | 5 | `todo` | |
+| Notification rings | `GhosttySurfaceScrollView` ring layer | Own renderer overlay | 5 | `partial` | Unread index, per-surface ring state and jump-to-unread cycling all done and driven over the socket; the renderer overlay itself lands with S8's chrome |
 | In-app browser + automation | `CmuxBrowser`, `BrowserPanel.swift` | ADR S7 | 7 | `todo` | |
 | SSH workspaces | `CmuxRemoteSession`, `daemon/remote` | ADR S9 | 9 | `todo` | Remote daemon unchanged |
 | Claude Code Teams | `cmux claude-teams`, tmux shim | Shim as `.cmd`/`.exe` on PATH | 6 | `todo` | |
@@ -52,8 +52,8 @@ reason is treated as `unknown`.
 | Surface types: terminal, browser, markdown, diff, file preview, agent-chat, project, notifications, Chief | `Sources/Panels/` (250 files) | 2,7,8,12 | `todo` | |
 | Keyboard shortcut registry + chords | `KeyboardShortcutSettings.swift`, `ShortcutAction.swift` | 0,2 | `wip` | `cmux-keymap` resolves all 23 port-induced collisions under one rule: **bare `Ctrl+<key>` belongs to the shell**. Splits use Windows Terminal's `Alt+Shift+…`. Full 142-binding registry outstanding |
 | Command palette (~215 `palette.*`) | `CmuxCommandPalette`, nucleo FFI | 8 | `todo` | Fuzzy matcher reused as-is |
-| Notification panel | `TerminalNotificationStore*` | 5 | `todo` | |
-| Feed (approval cards) | `Sources/Feed/FeedCoordinator` | 6 | `todo` | |
+| Notification panel | `TerminalNotificationStore*` | 5 | `partial` | The store is done (`cmux-notify`, 2,000-entry bound, mute, machine-payload filter); `notification.list` is its read path. The panel *surface* is S8 chrome |
+| Feed (approval cards) | `Sources/Feed/FeedCoordinator` | 5,6 | `partial` | Store, item model, bounded ingress lane, workstream identity and all 7 `feed.*` methods done in S5 (`cmux-feed`, 75 tests). The card *chrome* is S8; **releasing a blocked agent** needs S6's hook wrappers and is reported as `agent_released: false` |
 | Right sidebar / Dock | `DockSplitStore*`, `.cmux/dock.json` | 8 | `todo` | |
 | Canvas layout mode | `Sources/Canvas/`, `CmuxCanvas` | 12 | `todo` | |
 | Find overlay, window hints | `Sources/Find/`, `WindowHints/` | 8 | `todo` | |
@@ -73,7 +73,7 @@ One row per family from [`02-interface.md`](../cmux-study/02-interface.md) §2. 
 | Terminal I/O | `send`, `send-key`, `paste`, `read-screen --scrollback`, `capture-pane`, `pipe-pane` | 3 | `todo` |
 | tmux compat | `capture-pane`, `resize-pane`, `swap-pane`, `join-pane`, `send-keys`, `wait-for`, `popup`, `ssh-tmux`, `local-zellij` | 3 | `todo` |
 | Browser (~60 verbs) | `open/goto/snapshot/click/fill/type/press/eval/find/cookies/storage/console/network/devtools/import` | 7 | `todo` |
-| Notifications & sidebar | `notify`, `list-notifications`, `jump-to-unread`, `set-status`, `set-progress`, `log`, `feed` | 4,5 | `todo` |
+| Notifications & sidebar | `notify`, `list-notifications`, `jump-to-unread`, `set-status`, `set-progress`, `log`, `feed` | 4,5 | `partial` | All but `feed` done. `cmux notify`/`notifications`/`clear-notifications`/`jump-to-unread` ship in `cmux-cli`; the 6 `notificationV1Commands` share the same store |
 | Agents | `hooks setup`, `claude-teams`, `codex-teams`, `agent hibernate|wake`, `chief`, `coderouter`/`cr` | 6,12 | `todo` |
 | Sessions | `sessions`, `restore`, `fork`, `recover`, `vault` | 6,12 | `todo` |
 | Remote | `ssh`, `mosh`, `ssh-session-list|attach|cleanup`, `remotes add|list` | 9 | `todo` |
@@ -93,8 +93,8 @@ One row per family from [`02-interface.md`](../cmux-study/02-interface.md) §2. 
 | `pane.*` | 9 | 3 | `done` | list/focus/resize/zoom/swap/close, all over sprint 2's split tree |
 | `terminal.*` | **14** | 1,3 | `todo` | incl. `paste_image`, `size_policy.set`. ⚠️ This namespace was **absent** from the first extraction — `SPRINTS.md` §3 names it as required, and nothing would have caught that |
 | `browser.*` | **104** | 7 | `todo` | |
-| `notification.*`, `feed.*` | — | 5,6 | `todo` | |
-| `agent.*` | — | 6 | `todo` | incl. synchronous `hook.barrier` |
+| `notification.*`, `feed.*` | — | 5 | `done` | **All 15 `notification.*` and all 7 `feed.*` implemented.** Plus 2 Windows substitutions — `notification.ingest_osc` and `notification.mute` — because a headless `cmux-controld` owns no panes and no menu, where macOS handles both in-process |
+| `agent.*` | — | 6 | `todo` | incl. synchronous `hook.barrier`. The bounded admission policy it needs is done in `cmux_feed::lane` |
 | `mobile.*` | **85** | 11 | `todo` | The study docs say ~38; the source dispatches 85 |
 | `session.*`, `layout.*` | — | 2,6 | `todo` | |
 | `canvas.*` | — | 12 | `todo` | |
@@ -135,7 +135,7 @@ ew`, `	emp`), so an unquoted path is silently corrupted. Writers must use `quote
 > as making an implicit `SetConsoleCtrlHandler(NULL,TRUE)`, **disabling the user's Ctrl+C** in that
 > pane. In a terminal emulator that is not a trade worth making.
 >
-> **What ships:** a best-effort `` into the PTY, ~1 s of grace, then `TerminateJobObject` on a
+> **What ships:** a best-effort `\x03` into the PTY, ~1 s of grace, then `TerminateJobObject` on a
 > nested per-agent job. The *safety* mechanism is not the signal — it is the transcript guard's
 > snapshot-then-arm-then-revalidate ordering, which is what protects the data on macOS too
 > ("Protection must already be active when SIGTERM **or PTY closure** can trigger an interrupted-exit
@@ -182,12 +182,12 @@ ew`, `	emp`), so an unquoted path is silently corrupted. Writers must use `quote
 | Claude event map (SessionStart…SessionEnd) | study [05](../cmux-study/05-agent-integration.md) §1 | 6 | `todo` | |
 | Synchronous PermissionRequest (125 s) | `agent.hook.barrier` | 6 | `todo` | |
 | `hooks setup` for the ~19 other agents | `Resources/bin/*-wrapper`, `opencode-plugin.js` | 6 | `todo` | Wrappers become `.cmd`/`.ps1`/`.exe` |
-| Spool + ordered forwarder | `CMUXAgentLaunch AgentHookSpool`, `AgentHookDeliveryQueue` | 6 | `todo` | |
-| Session state persistence | `~/.cmuxterm/<agent>-hook-sessions.json` | 6 | `todo` | |
+| Spool + ordered forwarder | `CMUXAgentLaunch AgentHookSpool`, `AgentHookDeliveryQueue` | 6 | `partial` | The **admission and ordering policy** is ported as a pure scheduler (`cmux_feed::lane`): the exact capacity classes (32 zero-wait / 24 ordinary / 32 synchronous / 4 active), per-key FIFO with cross-key concurrency, session-critical backpressure at 3 s, and the 8-selection priority-burst cap with backwards key-chain inheritance. The spool **file** and the forwarder loop are not written |
+| Session state persistence | `~/.cmuxterm/<agent>-hook-sessions.json` | 6 | `done` | `cmux-agent/sessions.rs`. Staleness is judged **per surface**, not per workspace ([cmux#5908](https://github.com/manaflow-ai/cmux/issues/5908)); superseded records stay durable for retry without being live claimants; the index keys on `stable_surface_id` because runtime surface ids are re-minted on restore |
 | Hibernation: routine + memory-pressure | `AgentHibernationPlanner`, `CmuxMemoryPressure` | 6 | `todo` | Darwin pressure API → Windows memory APIs |
 | Transcript guard before kill | `AgentHibernationTranscriptGuard+*` | 6 | `todo` | ⚠️ Ordering is load-bearing |
 | Auto-resume on retryable errors | `AgentAutoResumeCoordinator.swift` | 6 | `todo` | |
-| Agent launch sanitiser / resume argv | `AgentLaunchSanitizer*`, `AgentResumeArgv` | 6 | `todo` | |
+| Agent launch sanitiser / resume argv | `AgentLaunchSanitizer*`, `AgentResumeArgv` | 6 | `partial` | The scanning **engine** is ported exactly (`cmux-agent/sanitize.rs`) — widths, both bounded value heuristics, prompt/credential/session-selector dropping — with the conservative default policy wired. The ~2,000 lines of **per-agent policy data** are not transcribed, and `claude-teams`' post-boundary *recovery* scan is not ported (the port ends the scan instead, which is strictly more conservative) |
 | `agent-chat` sidecar + adapters | `agent-chat/` (Bun) | 7 | `todo` | Reused as-is |
 | Terminal-as-chat | `agent-chat/terminal/<surface-id>` | 7 | `todo` | |
 
@@ -225,7 +225,7 @@ ew`, `	emp`), so an unquoted path is silently corrupted. Writers must use `quote
 | PR status | GitHub REST via `GH_TOKEN`/`gh` | unchanged | 4 | 🟨 | `report_pr`/`report_review`/`report_pr_action` land and compose in either order; nothing yet *fetches* from GitHub — that is the agent-hook side, sprint 6 |
 | Listening ports | kernel socket tables, no `lsof` | `GetExtendedTcpTable`/`GetExtendedUdpTable` (`..._OWNER_PID_LISTENER`) | 4 | `done` | `cmux-ports`, verified against the live kernel table. Attribution walks the parent chain from the pane's shell PID — no TTY on Windows |
 | status/progress/log | v1 socket from hooks | unchanged, but routed **through `cmux.exe`** | 4 | `done` | All 30 telemetry handlers; trace #5 green. ⚠️ The macOS integrations pipe to `nc -U`/`socat` — neither exists on Windows nor speaks named pipes, so the CLI is the only writer |
-| Latest notification | `TerminalNotificationStore` | — | 5 | `todo` |
+| Latest notification | `TerminalNotificationStore` | — | 5 | `done` |
 
 ## 9. Platform substitutions (consolidated)
 
@@ -234,7 +234,7 @@ Every row here needs a reason. Cross-check against [`TECH-MAP.md`](TECH-MAP.md) 
 | macOS capability | Windows disposition | Sprint | Status | Reason |
 |---|---|---|---|---|
 | Keychain | Credential Manager / DPAPI | 3,10 | `substituted` | Direct equivalent for per-user secret storage |
-| UserNotifications | Toast / `AppNotificationManager` | 5 | `substituted` | Direct equivalent; may require package identity |
+| UserNotifications | WinRT `ToastNotification` ([ADR 0008](DECISIONS/0008-notification-banner.md)) | 5 | `substituted` | ~~may require package identity~~ **struck**: neither candidate requires it. Seam built (`cmux-toast`); the AUMID shortcut is S14 installer work |
 | Sparkle | WinSparkle or equivalent | 14 | `substituted` | **Same `appcast.xml` format** — feed generator likely carries over |
 | NetworkExtension + WireGuardKit | userspace `cmux-wg` or WireGuard NT | 10 | `substituted` | No NetworkExtension on Windows; in-repo userspace stack avoids a driver install |
 | Metal | D3D11/D3D12/wgpu | 1 | `substituted` | |
@@ -255,12 +255,12 @@ end-to-end definition of done. Each must have a working Windows equivalent.
 
 | # | Trace | Sprint | Status |
 |---|---|---|---|
-| 1 | `cmux notify --title Hi` → ring | 5 | `todo` |
-| 2 | `printf '\033]9;hello\a'` → same store | 5 | `wip` — the OSC 9 half is proven: a child process emitting it is captured by `cmux-pane`. Remaining: the store, ring and banner |
+| 1 | `cmux notify --title Hi` → ring | 5 | `done` — real CLI, real named pipe, ring lights |
+| 2 | `printf '\033]9;hello\a'` → same store | 5 | `done` — `cmux-osc-probe` spawns a real child in a real ConPTY; the parse, the store and the ring are all asserted. The **banner** is asserted through the recorder, not the screen: rendering one needs an interactive desktop session ([ADR 0008](DECISIONS/0008-notification-banner.md)) |
 | 3 | Split-right shortcut | 2 | `done` | ⚠️ Windows chord is **`Alt+Shift+=`**, not `Ctrl+D` — that is EOF. See `cmux-keymap` |
 | 4 | `cmux new-split right` → same endpoint as #3 | 3 | `todo` |
 | 5 | `cd` updates the sidebar | 4 | `todo` |
-| 6 | Claude asks permission → Feed → Allow → reply | 6 | `todo` |
+| 6 | Claude asks permission → Feed → Allow → reply | 6 | `wip` — the Feed half is done and asserted in S5's exit check: a card lands, raises a notification, converges on retries, and a second reply cannot re-grant permission. Remaining: a real `claude` hook producing the card, and the reply **releasing** the blocked agent |
 | 7 | `cmux browser snapshot` then `click @e3` | 7 | `todo` |
 | 8 | `cmux ssh me@box` | 9 | `todo` |
 | 9 | Phone sends a chat message | 11 | `todo` |

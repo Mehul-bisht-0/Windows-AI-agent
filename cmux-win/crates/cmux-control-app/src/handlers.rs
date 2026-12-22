@@ -81,7 +81,7 @@ fn resolve_workspace(app: &App, request: &ControlRequest) -> Option<Uuid> {
 }
 
 /// Both identity forms for one object.
-fn identity(app: &App, kind: HandleKind, id: Uuid) -> (Json, Json) {
+pub(crate) fn identity(app: &App, kind: HandleKind, id: Uuid) -> (Json, Json) {
     let reference = app
         .handles
         .existing_ref(kind, id)
@@ -119,6 +119,8 @@ pub fn register_all(dispatcher: &mut cmux_control_server::Dispatcher, app: &Shar
     register_pane(dispatcher, app);
     register_surface(dispatcher, app);
     register_sidebar(dispatcher, app);
+    crate::notifications::register(dispatcher, app);
+    crate::feed::register(dispatcher, app);
     register_v1(dispatcher, app);
 }
 
@@ -191,6 +193,11 @@ fn register_v1(dispatcher: &mut cmux_control_server::Dispatcher, app: &SharedApp
             workspaces: app.workspace_order(),
             selected: app.selected_workspace_index(),
         };
+        // Notifications first: `notify` and `list_notifications` are v1 commands too, and the
+        // sidebar family would not recognise them.
+        if let Some(response) = crate::notifications::handle_v1(&request, &mut app) {
+            return Some(response.render());
+        }
         // Split the borrow: the resolver is a snapshot, so the store can be borrowed mutably.
         let store = &mut app.sidebar;
         let response = cmux_sidebar::handle(&request, store, &resolver)?;
@@ -873,6 +880,31 @@ pub fn implemented_methods() -> Vec<&'static str> {
         "surface.report_pwd",
         "surface.close",
         "sidebar.get",
+        "notification.create",
+        "notification.create_for_caller",
+        "notification.create_for_surface",
+        "notification.create_for_target",
+        "notification.list",
+        "notification.mark_read",
+        "notification.clear",
+        "notification.jump_to_unread",
+        "notification.activate",
+        "notification.ingest_osc",
+        "notification.mute",
+        "notification.dismiss",
+        "notification.open",
+        "notification.reconcile",
+        "notification.feed.list",
+        "notification.feed.mark_read",
+        "notification.feed.mark_unread",
+        "notification.feed.mark_all_read",
+        "feed.push",
+        "feed.list",
+        "feed.jump",
+        "feed.text",
+        "feed.permission.reply",
+        "feed.exit_plan.reply",
+        "feed.question.reply",
     ]
 }
 

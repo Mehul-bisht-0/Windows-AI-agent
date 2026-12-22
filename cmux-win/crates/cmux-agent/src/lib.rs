@@ -14,6 +14,8 @@
 pub mod hibernation;
 pub mod lifecycle;
 pub mod registry;
+pub mod sanitize;
+pub mod sessions;
 
 pub use hibernation::{
     confirmation_holds, may_hibernate, select, AgentTerminal, Fingerprint, HibernationConfig,

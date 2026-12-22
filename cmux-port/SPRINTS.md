@@ -15,8 +15,8 @@ Status legend: `⬜ not started` · `🟨 in progress` · `✅ done` · `⏸️ 
 | 2 | Shell: windows, workspaces, splits | ✅ | [0003](DECISIONS/0003-split-tree.md) — exit check green; sidebar/tabs deferred to S4/S8 |
 | 3 | Control socket + CLI | ✅ | [0005](DECISIONS/0005-control-socket-transport.md) — 26/26 Python assertions. ~~Model convergence open~~ → **closed**: `Workspace::new` seeds the *shared* `App` controller and every access goes through `with_controller`/`with_controller_mut`, so the socket and the GUI drive one tree |
 | 4 | Shell integration & sidebar telemetry | ✅ | [0006](DECISIONS/0006-shell-integration.md) — trace #5 green in PowerShell *and* Git Bash |
-| 5 | Notifications, rings, Feed | ⬜ | — |
-| 6 | Agents: hooks, teams, hibernation | 🟨 | [0007](DECISIONS/0007-agent-process-lifecycle.md) — lifecycle + hibernation policy done (48 tests); hooks/Feed need S5 |
+| 5 | Notifications, rings, Feed | ✅ | [0008](DECISIONS/0008-notification-banner.md) — 40/40 exit check; all four ingress sources into one store; **every** `notification.*` and `feed.*` contract method implemented |
+| 6 | Agents: hooks, teams, hibernation | 🟨 | [0007](DECISIONS/0007-agent-process-lifecycle.md) — lifecycle, hibernation, **launch sanitizer** and **hook-session store** done (106 tests); `feed.jump` now resolves a real agent surface. Remaining: hook wrappers for 20 agents, spool/forwarder, `agent.hook.barrier`, releasing a blocked agent, `cmux claude-teams` |
 | 7 | Browser panes & automation API | ⬜ | — |
 | 8 | Palette, settings, config, extensibility | ⬜ | — |
 | 9 | SSH remote workspaces | ⬜ | — |
@@ -311,6 +311,33 @@ before the feature sprints.
 - **Exit check:** traces **#1** (`cmux notify`) and **#2** (`printf '\033]9;hello\a'`) both light the
   ring and reach the same store. Click a toast while the window is unfocused → the right surface
   focuses. Jump-to-unread cycles correctly.
+- **Status: ✅ the exit check passes 40/40** — `cmux-win/tests_v2/test_trace_notifications.py`.
+  Trace #2 is genuinely end-to-end: `cmux-osc-probe` spawns a real child in a real ConPTY whose
+  `printf` is parsed by the shipping libghostty-vt.
+  - ⚠️ **"Click a toast while the window is unfocused" is asserted through the resolver, not a real
+    click.** [ADR 0008](DECISIONS/0008-notification-banner.md) establishes that rendering a Windows
+    banner needs an interactive desktop session, and that synthesizing a real click on one is not
+    possible headlessly under *any* of the candidate APIs. The substitute is `notification.activate`,
+    which drives the same claimed→live-owner resolution a real click would, including the
+    surface-moved-workspaces case that is the actual binding constraint. Whether Windows truly
+    invokes the registered entrypoint stays a manual check.
+  - ⚠️ **The headline question had a null answer.** Package identity is **not** required by either
+    candidate; ADR 0008 struck TECH-MAP §8's claim that it was. So this decision does **not**
+    constrain sprint 14 toward MSIX, which the bullet above anticipated it might. What sprint 14 does
+    inherit is one Start-menu shortcut carrying an AUMID and a `ToastActivatorCLSID`.
+  - **The Feed landed here, not in S6.** `feed.push` is the fourth ingress source: an *actionable*
+    card raises a notification so the ring lights, telemetry does not. All 7 `feed.*` and all 15
+    `notification.*` contract methods are implemented — **full coverage of both namespaces**.
+  - **Still open, carried to S6:** releasing a *blocked* agent when its card is answered (needs the
+    hook wrappers — every reply honestly reports `agent_released: false`). ~~Resolving a workstream to
+    its agent's own surface~~ — **done in S6**: `feed.jump` reads the real hook-session store and
+    reports `resolved_agent_surface: true` when one names the workstream. The sidebar unread *badge*
+    chrome stays S8 with the rest of the sidebar rendering.
+  - New crates: `cmux-notify` (44 tests, OS-free), `cmux-toast` (14, the banner seam), `cmux-feed`
+    (75, the item model + the bounded ingress lane + workstream identity).
+  - Two substituted socket methods, for the same reason `sidebar.get` was: `notification.ingest_osc`
+    and `notification.mute` exist because a headless `cmux-controld` owns no panes and no menu, where
+    macOS handles both in-process.
 
 ## Sprint 6 — Agents: hooks, teams, hibernation
 

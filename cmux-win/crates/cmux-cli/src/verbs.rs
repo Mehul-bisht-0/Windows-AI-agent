@@ -72,6 +72,10 @@ pub const VERB_TABLE: &[(&str, &str)] = &[
     ("focus-direction", "surface.focus_direction"),
     ("close-surface", "surface.close"),
     ("sidebar", "sidebar.get"),
+    ("notify", "notification.create"),
+    ("notifications", "notification.list"),
+    ("clear-notifications", "notification.clear"),
+    ("jump-to-unread", "notification.jump_to_unread"),
 ];
 
 /// Look up a verb's method.
@@ -80,6 +84,19 @@ pub fn method_for(verb: &str) -> Option<&'static str> {
         .iter()
         .find(|(name, _)| *name == verb)
         .map(|(_, method)| *method)
+}
+
+/// The positional arguments of an invocation, with the verb's own flags removed.
+///
+/// Only the flags a verb actually recognises are stripped, not everything starting with `--`. That
+/// matters for `notify`, whose title is arbitrary user text: `cmux notify "--dry-run was ignored"`
+/// must notify, not silently lose its title to flag parsing.
+fn positionals<'a>(invocation: &'a Invocation, flags: &[&str]) -> Vec<&'a String> {
+    invocation
+        .rest
+        .iter()
+        .filter(|arg| !flags.contains(&arg.as_str()))
+        .collect()
 }
 
 /// Build the socket call for an invocation.
@@ -154,7 +171,8 @@ pub fn call_for(invocation: &Invocation) -> Result<Call, VerbError> {
     // Per-verb positional arguments.
     match verb {
         "new-split" | "new-pane" => {
-            if let Some(direction) = invocation.rest.first() {
+            // `--focus` must not be read as the direction, so flags come out first.
+            if let Some(direction) = positionals(invocation, &["--focus"]).first() {
                 params.insert("direction".into(), json!(direction));
             }
             // `--focus` is opt-in on the socket; the CLI mirrors that rather than inventing a
@@ -217,6 +235,24 @@ pub fn call_for(invocation: &Invocation) -> Result<Call, VerbError> {
             let direction = positional(invocation, verb, "left|right|up|down")?;
             params.insert("direction".into(), json!(direction));
         }
+        "notify" => {
+            // `cmux notify <title> [body]` — title required, body optional. A notification with no
+            // title has nothing to render, which is why the socket rejects one too.
+            let args = positionals(invocation, &["--agent-attention"]);
+            let Some(title) = args.first() else {
+                return Err(VerbError::MissingArgument {
+                    verb: verb.to_owned(),
+                    needed: "a notification title",
+                });
+            };
+            params.insert("title".into(), json!(title));
+            if let Some(body) = args.get(1) {
+                params.insert("body".into(), json!(body));
+            }
+            if invocation.rest.iter().any(|a| a == "--agent-attention") {
+                params.insert("agent_attention".into(), json!(true));
+            }
+        }
         _ => {}
     }
 
@@ -254,9 +290,17 @@ fn positional(invocation: &Invocation, verb: &str, needed: &'static str) -> Resu
 
 /// Strip identity keys the caller did not ask for.
 ///
-/// The server always emits both `<thing>_id` and `<thing>_ref`; `--id-format` decides which survive
-/// into output. Filtering here rather than server-side keeps one response shape on the wire, so a
-/// `rpc` caller always sees everything.
+/// `--id-format` decides whether `<thing>_id` or `<thing>_ref` survives into output. Filtering here
+/// rather than server-side keeps one response shape on the wire, so an `rpc` caller always sees
+/// everything.
+///
+/// ⚠️ **A `_id` with no `_ref` sibling is always kept.** This filter was written on the assumption
+/// that "the server always emits both", which holds for handle-managed objects — windows, workspaces,
+/// panes, surfaces — but not for every identity. `notification_id` has no `notification:N` ref,
+/// because notifications are high-volume and bounded at `cmux_notify::CAPACITY`; minting 2,000
+/// handles would flood a namespace meant for stable UI objects. Without this exemption the default
+/// `--id-format refs` silently dropped the id from `cmux notify`, leaving a script no way to clear
+/// what it had just created. Caught by sprint 5's exit check, not by a unit test.
 pub fn apply_id_format(value: &Json, format: IdFormat) -> Json {
     match value {
         Json::Object(map) => {
@@ -264,10 +308,13 @@ pub fn apply_id_format(value: &Json, format: IdFormat) -> Json {
             for (key, child) in map {
                 let is_ref = key.ends_with("_ref");
                 let is_uuid = key.ends_with("_id");
+                // Only drop a uuid when the caller can read the same identity off a sibling ref.
+                let has_sibling_ref = is_uuid
+                    && map.contains_key(&format!("{}_ref", &key[..key.len() - "_id".len()]));
                 let keep = if is_ref {
                     format.keeps_refs()
                 } else if is_uuid {
-                    format.keeps_uuids()
+                    format.keeps_uuids() || !has_sibling_ref
                 } else {
                     true
                 };
@@ -544,6 +591,10 @@ mod tests {
             ("focus-direction", &["left"]),
             ("close-surface", &["surface:1"]),
             ("sidebar", &[]),
+            ("notify", &["Build done"]),
+            ("notifications", &[]),
+            ("clear-notifications", &[]),
+            ("jump-to-unread", &[]),
         ];
         assert_eq!(sample.len(), VERB_TABLE.len(), "a verb has no sample invocation");
         for (verb, extra) in sample {
@@ -551,5 +602,75 @@ mod tests {
             argv.extend_from_slice(extra);
             assert!(call_for(&invoke(&argv)).is_ok(), "{verb} failed to build");
         }
+    }
+
+    #[test]
+    fn an_id_with_no_ref_sibling_survives_the_refs_filter() {
+        // `cmux notify` would otherwise return nothing a script could use.
+        let response = json!({ "notification_id": "abc", "unread_count": 1 });
+        let filtered = apply_id_format(&response, IdFormat::Refs);
+        assert_eq!(filtered["notification_id"], json!("abc"));
+    }
+
+    #[test]
+    fn an_id_with_a_ref_sibling_is_still_stripped() {
+        // The original behaviour must survive: a handle-managed object has both forms, so `refs`
+        // keeps the ref and drops the uuid.
+        let response = json!({ "workspace_id": "uuid", "workspace_ref": "workspace:1" });
+        let filtered = apply_id_format(&response, IdFormat::Refs);
+        assert!(filtered.get("workspace_id").is_none(), "{filtered}");
+        assert_eq!(filtered["workspace_ref"], json!("workspace:1"));
+    }
+
+    #[test]
+    fn the_sibling_exemption_is_per_object_not_global() {
+        // A nested object with no ref keeps its id even though an outer one has a sibling.
+        let response = json!({
+            "workspace_id": "uuid",
+            "workspace_ref": "workspace:1",
+            "inner": { "notification_id": "abc" },
+        });
+        let filtered = apply_id_format(&response, IdFormat::Refs);
+        assert!(filtered.get("workspace_id").is_none(), "{filtered}");
+        assert_eq!(filtered["inner"]["notification_id"], json!("abc"));
+    }
+
+    #[test]
+    fn notify_takes_a_title_and_an_optional_body() {
+        let call = call_for(&invoke(&["notify", "Build done", "4 tests passed"])).unwrap();
+        assert_eq!(call.method, "notification.create");
+        assert_eq!(call.params["title"], json!("Build done"));
+        assert_eq!(call.params["body"], json!("4 tests passed"));
+    }
+
+    #[test]
+    fn notify_without_a_title_is_a_missing_argument() {
+        // Not a silent empty notification: there would be nothing to render.
+        assert!(matches!(
+            call_for(&invoke(&["notify"])),
+            Err(VerbError::MissingArgument { .. })
+        ));
+    }
+
+    #[test]
+    fn a_title_that_looks_like_a_flag_is_still_a_title() {
+        // Only the verb's own flags are stripped, so arbitrary user text survives.
+        let call = call_for(&invoke(&["notify", "--dry-run was ignored"])).unwrap();
+        assert_eq!(call.params["title"], json!("--dry-run was ignored"));
+    }
+
+    #[test]
+    fn new_pane_does_not_read_its_flag_as_a_direction() {
+        let call = call_for(&invoke(&["new-pane", "--focus"])).unwrap();
+        assert_eq!(call.params["focus"], json!(true));
+        assert!(call.params.get("direction").is_none(), "{:?}", call.params);
+    }
+
+    #[test]
+    fn notify_passes_the_agent_attention_flag_through() {
+        let call = call_for(&invoke(&["notify", "Needs you", "--agent-attention"])).unwrap();
+        assert_eq!(call.params["agent_attention"], json!(true));
+        // The flag must not be mistaken for the body positional.
+        assert!(call.params.get("body").is_none(), "{:?}", call.params);
     }
 }

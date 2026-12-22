@@ -8,6 +8,7 @@ in place for a real decision; copy it.
 
 | ADR | Sprint | Decision | Chosen | Status |
 |---|---|---|---|---|
+| [0008](0008-notification-banner.md) | 5 | OS notification banner, and package identity | **WinRT `ToastNotification`, unpackaged**, via `tauri-winrt-notification` on the pinned `windows` 0.62 line + a hand-written COM activator for cold-start clicks — 29 pts vs App SDK 24, tray balloon 20. Identity turned out **not** to be required by either candidate | accepted |
 | [0007](0007-agent-process-lifecycle.md) | 6 | Agent graceful-stop & force-kill | **Nested Job Object force-kill**; every signal best-effort; `CREATE_NEW_PROCESS_GROUP` **never** set — 37 pts vs CTRL_BREAK 27, PTY-byte 33 | accepted |
 | [0006](0006-shell-integration.md) | 4 | Shell-integration injection | **Bootstrap in an environment variable, `Invoke-Expression`'d** — no file, no `-NoProfile`, prompt wrapped not replaced; CMD gets cwd via `PROMPT=` only — 37 pts vs A 34, B 28 | accepted (sprint closed; see *Implementation findings*) |
 | [0005](0005-control-socket-transport.md) | 3 | Control-socket transport & `cmuxOnly` | **Named pipes, byte mode**, `cmuxOnly` via **Job Object membership** + capability token — 35 pts vs AF_UNIX 25 | accepted (sprint closed; see *Implementation findings*) |
@@ -16,6 +17,28 @@ in place for a real decision; copy it.
 | [0002](0002-vt-engine-pty-and-renderer.md) | 1 | VT engine, PTY, renderer | **Composite:** `ghostty-vt` (upstream vt-1.1.0, DLL) for VT · `portable-pty` for ConPTY · shared device + shared atlas for rendering — 36 / 25 / 34 | accepted |
 | [0001](0001-host-language-and-ui-shell.md) | 0 | Host language & UI shell | **Rust + Win32 (`windows-rs`), DComp visual hosting** — 34 pts vs WinUI 3 26, Option C 32 | accepted (Amendment 1) |
 | [0000](0000-template.md) | — | *(template)* | — | — |
+
+### Notes on 0008
+
+- **The question itself was wrong, and all three agents said so.** The brief asked whether a banner
+  forces package identity. It does not — for *either* candidate. Advocate A and the Challenger
+  independently found that `AppNotificationManager.Register()` auto-registers an unpackaged process as
+  its own COM server, and TECH-MAP §8's claim to the contrary was quoting an older packaged-app
+  quickstart. The decision turned entirely on facts the brief never asked about.
+- **An advocate handed over its own kill shot again.** Advocate A disclosed that `windows-rs` has no
+  binding for `Microsoft.Windows.AppNotifications` at all (issue #5550, open) — the single fact that
+  sank its own option. Second time this has happened; it is the protocol working.
+- **Fourth challenger-changed outcome in seven debates**, and this one changed it twice over: it
+  falsified the framing, then proposed a plan neither advocate had — a maintained wrapper for the 80%
+  the crate covers plus a hand-written activator for the 20% the crate's own docs admit it cannot.
+- **Adjudication verified the load-bearing claim by resolving it, not by reading docs.** The
+  Challenger's refinement only works if `tauri-winrt-notification` sits on cmux-win's pinned `windows`
+  line. `cargo tree` with the crate added shows exactly one `windows-core v0.62.2` workspace-wide. It
+  holds — and reading the crate's source then settled something no agent had: it has no `launch`
+  support at all, so the activation claim must be *captured in a closure* rather than serialised.
+- Pattern across 0005, 0007 and 0008 worth naming: **verify the premise of the question, not just the
+  premises of the answers.** 0005's Option C premise was false, 0007's was right for the wrong reason,
+  and 0008's headline question had no answer at all.
 
 ### Notes on 0007
 
@@ -29,7 +52,7 @@ in place for a real decision; copy it.
   off by default.
 - **Both advocates argued honestly against their own interest.** A disclosed that `portable-pty` does
   not expose the flag and that the `AttachConsole`-to-pseudoconsole path is community-attested rather
-  than documented; B conceded that `` means "cancel the turn", not "stop the process".
+  than documented; B conceded that `\x03` means "cancel the turn", not "stop the process".
 - **Windows has no third channel.** SIGTERM on macOS is distinct from the user's Ctrl+C; both Windows
   console events *are* the user's gesture. The resolution is that the signal was never the safety
   mechanism — `commitConfirmedTeardown` snapshots and arms the restore monitor *before* signalling, and

@@ -22,6 +22,9 @@ members = [
     "crates/cmux-shell",
     "crates/cmux-sidebar",
     "crates/cmux-agent",
+    "crates/cmux-feed",
+    "crates/cmux-notify",
+    "crates/cmux-toast",
 ]
 
 [workspace.package]

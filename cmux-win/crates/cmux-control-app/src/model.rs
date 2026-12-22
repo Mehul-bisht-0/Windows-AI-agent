@@ -149,6 +149,30 @@ pub struct App {
     pub handles: HandleRegistry,
     /// Per-workspace sidebar telemetry, written by the v1 command family.
     pub sidebar: cmux_sidebar::SidebarStore,
+    /// One notification store, fed by all four ingress sources.
+    ///
+    /// Four separate stores would mean the ring, the sidebar badge and the panel could disagree about
+    /// what is unread — which is the whole point of sprint 5's "one store" artifact.
+    pub notifications: cmux_notify::Store,
+    /// Every banner that reached the presenter, as an audit trail the socket can read.
+    ///
+    /// Always present, even with no desktop: `cmux-controld` is expected to run headless, and in that
+    /// configuration this plus the unread index *is* the notification system. ADR 0008 makes the ring
+    /// and unread index the correctness oracle precisely because the banner may be silently
+    /// suppressed by Focus Assist.
+    pub banners: std::sync::Arc<cmux_toast::Recorder>,
+    /// The real OS presenter, when a desktop session exists to show one.
+    ///
+    /// `None` headless. Separate from `banners` rather than replacing it so the audit trail does not
+    /// disappear the moment a real presenter is attached.
+    pub desktop: Option<std::sync::Arc<dyn cmux_toast::Presenter + Send + Sync>>,
+    /// Agent work items — the Feed, and the fourth notification ingress source.
+    pub feed: cmux_feed::FeedStore,
+    /// Where the hook-session stores live — the directory holding `.cmuxterm/`.
+    ///
+    /// An explicit field rather than a process-wide environment lookup, so a test can point one `App`
+    /// at a temp tree without mutating global state that every other test shares.
+    pub home: Option<std::path::PathBuf>,
 }
 
 impl App {
@@ -159,6 +183,14 @@ impl App {
             focused_window: 0,
             handles: HandleRegistry::new(),
             sidebar: cmux_sidebar::SidebarStore::new(),
+            notifications: cmux_notify::Store::new(),
+            banners: std::sync::Arc::new(cmux_toast::Recorder::new()),
+            desktop: None,
+            feed: cmux_feed::FeedStore::new(),
+            // `USERPROFILE` is the documented answer on Windows; `HOME` is what Git Bash sets.
+            home: std::env::var_os("USERPROFILE")
+                .or_else(|| std::env::var_os("HOME"))
+                .map(std::path::PathBuf::from),
         };
         // Mint refs eagerly so `window:1` and `workspace:1` exist before the first command — a
         // script that opens with `cmux list-panes --json` must see stable refs, not refs that

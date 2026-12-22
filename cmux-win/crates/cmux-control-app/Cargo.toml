@@ -14,6 +14,10 @@ cmux-layout = { path = "../cmux-layout" }
 cmux-control-auth = { path = "../cmux-control-auth" }
 cmux-control-v1 = { path = "../cmux-control-v1" }
 cmux-sidebar = { path = "../cmux-sidebar" }
+cmux-notify = { path = "../cmux-notify" }
+cmux-feed = { path = "../cmux-feed" }
+cmux-agent = { path = "../cmux-agent" }
+cmux-toast = { path = "../cmux-toast" }
 
 [target.'cfg(windows)'.dependencies]
 cmux-control-pipe = { path = "../cmux-control-pipe" }

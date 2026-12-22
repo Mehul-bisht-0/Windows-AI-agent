@@ -1,0 +1,11 @@
+[package]
+name = "cmux-toast"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+uuid = "1"
+cmux-notify = { path = "../cmux-notify" }
+
+[target.'cfg(windows)'.dependencies]
+tauri-winrt-notification = "0.8"

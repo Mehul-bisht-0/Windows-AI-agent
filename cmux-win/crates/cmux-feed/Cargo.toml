@@ -1,0 +1,12 @@
+[package]
+name = "cmux-feed"
+description = "The Feed: agent work items, bounded ingress admission, and per-key ordering"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+uuid = { version = "1", features = ["v4"] }
+base64 = "0.22"
